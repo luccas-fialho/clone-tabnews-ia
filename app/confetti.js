@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Confetti from 'react-confetti';
 
 export default function ConfettiAnimation() {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
   const [isClient, setIsClient] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -21,11 +22,15 @@ export default function ConfettiAnimation() {
       });
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  if (!isClient || dimensions.width === 0) {
+  const handleComplete = useCallback(() => {
+    setIsComplete(true);
+  }, []);
+
+  if (!isClient || dimensions.width === 0 || isComplete) {
     return null;
   }
 
@@ -36,6 +41,7 @@ export default function ConfettiAnimation() {
       recycle={false}
       numberOfPieces={350}
       gravity={0.18}
+      onConfettiComplete={handleComplete}
       style={{
         position: 'fixed',
         top: 0,
