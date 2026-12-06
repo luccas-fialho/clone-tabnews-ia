@@ -12,7 +12,7 @@ async function getPublishedContentsCount() {
       "https://www.tabnews.com.br/api/v1/contents?strategy=new&per_page=1",
       {
         next: { revalidate: 60 },
-      }
+      },
     );
 
     if (!response.ok) {
@@ -45,7 +45,9 @@ export default function Home() {
         </p>
 
         <div className="stats-box">
-          <p className="stats-label">Total de conteúdos publicados no TabNews:</p>
+          <p className="stats-label">
+            Total de conteúdos publicados no TabNews:
+          </p>
           <div className="stats-value">
             <Suspense
               fallback={<span className="counter-number">Carregando...</span>}

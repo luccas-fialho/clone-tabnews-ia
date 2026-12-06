@@ -23,6 +23,7 @@ Este documento estabelece o contexto, as diretrizes de desenvolvimento e os padr
 ## 3. Padrão Estrutural
 
 O projeto adota a convenção de organização padrão do Next.js App Router:
+
 - O diretório principal de rotas, layouts e páginas da aplicação reside em `app/`.
 - Mantenha uma arquitetura modular ao introduzir novos módulos (ex.: componentes reutilizáveis, bibliotecas utilitárias ou testes), respeitando a separação de responsabilidades.
 - Antes de criar ou reestruturar arquivos, inspecione a árvore de diretórios atual para manter a consistência do ecossistema.
@@ -36,6 +37,9 @@ Consulte a seção `scripts` do `package.json` para verificar os comandos operac
 - `npm run dev`: Inicia o ambiente de desenvolvimento local.
 - `npm run build`: Compila e valida o projeto para produção.
 - `npm run start`: Inicia o servidor em modo de produção (após build).
+- `npm run lint`: Executa a verificação de lint com o ESLint.
+- `npm run format`: Formata os arquivos do projeto com o Prettier.
+- `npm run format:check`: Verifica se os arquivos estão formatados conforme o padrão do Prettier.
 
 ---
 
@@ -44,19 +48,23 @@ Consulte a seção `scripts` do `package.json` para verificar os comandos operac
 Ao propor, implementar ou revisar código, todo agente deve seguir os princípios abaixo:
 
 ### 5.1. Paradigma do Next.js App Router
+
 - **Server Components por padrão:** Só adicione a diretiva `'use client'` quando for estritamente necessário utilizar estado (`useState`), efeitos (`useEffect`) ou manipuladores de eventos do cliente.
 - **Acessibilidade e Semântica:** Preserve marcações HTML5 semânticas e garanta que configurações globais de acessibilidade e idioma (como `lang="pt-BR"`) sejam respeitadas.
 
 ### 5.2. Qualidade e Integridade do Código
+
 - **Preservação de Contexto:** Não remova comentários, funções ou arquivos existentes sem solicitação explícita ou justificativa documentada.
 - **Dependências Enxutas:** Dê preferência aos recursos nativos da plataforma Web, Node.js e React/Next.js antes de sugerir ou instalar novas bibliotecas externas.
 - **Validação Obrigatória:** Antes de considerar qualquer modificação concluída, execute o comando de build (`npm run build`) para verificar se não foram introduzidos erros de sintaxe, importações quebradas ou falhas de compilação.
 
 ### 5.3. Idioma e Convenções
+
 - **Interface com o Usuário:** Conteúdos e interface voltados para Português do Brasil (`pt-BR`).
 - **Código-fonte:** Nomes de variáveis, funções e componentes devem manter coerência com o padrão existente no projeto.
 - **Histórico do Git:** Mensagens de commit devem ser concisas e no imperativo (ou seguindo Conventional Commits), descrevendo com clareza o que foi alterado.
 
 ### 5.4. Segurança
+
 - Nunca inclua no controle de versão credenciais, tokens, segredos ou arquivos de variáveis locais (`.env*.local`).
 - Garanta que artefatos de compilação e diretórios temporários ou de dependências permaneçam ignorados pelo Git.

@@ -1,54 +1,53 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import Confetti from 'react-confetti';
+import { useState, useCallback, useSyncExternalStore } from "react";
+import Confetti from "react-confetti";
+
+const subscribeToResize = (callback) => {
+  window.addEventListener("resize", callback, { passive: true });
+  return () => window.removeEventListener("resize", callback);
+};
+
+const getWindowWidth = () => window.innerWidth;
+const getWindowHeight = () => window.innerHeight;
+const getServerDimension = () => 0;
 
 export default function ConfettiAnimation() {
-  const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [isClient, setIsClient] = useState(false);
+  const width = useSyncExternalStore(
+    subscribeToResize,
+    getWindowWidth,
+    getServerDimension,
+  );
+  const height = useSyncExternalStore(
+    subscribeToResize,
+    getWindowHeight,
+    getServerDimension,
+  );
   const [isComplete, setIsComplete] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-    setDimensions({
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
-
-    const handleResize = () => {
-      setDimensions({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    };
-
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const handleComplete = useCallback(() => {
     setIsComplete(true);
   }, []);
 
-  if (!isClient || dimensions.width === 0 || isComplete) {
+  if (width === 0 || height === 0 || isComplete) {
     return null;
   }
 
   return (
     <Confetti
-      width={dimensions.width}
-      height={dimensions.height}
+      width={width}
+      height={height}
       recycle={false}
       numberOfPieces={350}
       gravity={0.18}
       onConfettiComplete={handleComplete}
       style={{
-        position: 'fixed',
+        position: "fixed",
         top: 0,
         left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
+        width: "100%",
+        height: "100%",
+        pointerEvents: "none",
         zIndex: 9999,
       }}
     />
