@@ -36,8 +36,8 @@ export default function Home() {
     <main className="container">
       <ConfettiAnimation />
       <section className="card">
-        <div className="badge">🚧 Em obras</div>
-        <h1 className="title">Em obras</h1>
+        <div className="badge">🚧 Em construção</div>
+        <h1 className="title">Em construção</h1>
         <p className="description">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet pra quem trabalha com tecnologia e precisa consumir conteudos

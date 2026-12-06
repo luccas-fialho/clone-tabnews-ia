@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Em obras | TabNews",
+  title: "Em construção | TabNews",
   description: "Estamos neste exato momento reconstruindo o TabNews.",
 };
 
