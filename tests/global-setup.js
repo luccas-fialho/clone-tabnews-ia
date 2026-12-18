@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import database from "../infra/database.js";
 
 const require = createRequire(import.meta.url);
 
@@ -47,7 +48,19 @@ function stopServer(server) {
   });
 }
 
+async function checkDatabase() {
+  try {
+    await database.query("SELECT 1;");
+  } catch (error) {
+    throw new Error(
+      `Não foi possível conectar ao banco de dados (${error.message}). Suba o Postgres com "npm run services:up".`,
+    );
+  }
+}
+
 export default async function setup({ provide }) {
+  await checkDatabase();
+
   const nextBin = require.resolve("next/dist/bin/next");
 
   const server = spawn(
