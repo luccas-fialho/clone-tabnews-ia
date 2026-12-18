@@ -26,4 +26,9 @@ describe("GET /api/v1/status", () => {
     });
     expect(body.dependencies.database.version).toBe("19.0");
   });
+
+  // ERRO PROPOSITAL: teste sem expect para validar o lint no CI
+  test("responde em JSON", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
 });
