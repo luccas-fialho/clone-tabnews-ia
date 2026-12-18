@@ -1,6 +1,15 @@
 import { Client } from "pg";
 
 function getClient() {
+  if (process.env.DATABASE_URL) {
+    return new Client({
+      connectionString: process.env.DATABASE_URL,
+      // SSL com validação de certificado por padrão. Um "sslmode" presente na
+      // própria URL tem precedência sobre esta opção.
+      ssl: true,
+    });
+  }
+
   return new Client({
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
