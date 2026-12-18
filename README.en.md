@@ -26,6 +26,7 @@ Next.js 16 (App Router) · React 19 · Vitest · ESLint · Prettier · GitHub Ac
 
 ```bash
 npm install
-npm run dev     # starts Next.js
-npm test        # builds the app and runs the integration tests
+npm run services:up  # starts Postgres in Docker
+npm run dev          # starts Next.js
+npm test             # builds the app and runs the integration tests
 ```

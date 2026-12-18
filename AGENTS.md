@@ -40,6 +40,9 @@ Consulte a seção `scripts` do `package.json` para verificar os comandos operac
 - `npm run lint`: Executa a verificação de lint com o ESLint.
 - `npm run format`: Formata os arquivos do projeto com o Prettier.
 - `npm run format:check`: Verifica se os arquivos estão formatados conforme o padrão do Prettier.
+- `npm run services:up`: Sobe o Postgres local no Docker (`infra/compose.yaml`, credenciais em `.env.development`) e espera ele ficar pronto.
+- `npm run services:stop` / `npm run services:down`: Para ou remove o container do banco (o volume com os dados é mantido).
+- `npm test`: Faz o build e roda os testes com Vitest. Exige o banco no ar (`npm run services:up`).
 
 ---
 
@@ -58,13 +61,18 @@ Ao propor, implementar ou revisar código, todo agente deve seguir os princípio
 - **Dependências Enxutas:** Dê preferência aos recursos nativos da plataforma Web, Node.js e React/Next.js antes de sugerir ou instalar novas bibliotecas externas.
 - **Validação Obrigatória:** Antes de considerar qualquer modificação concluída, execute o comando de build (`npm run build`) para verificar se não foram introduzidos erros de sintaxe, importações quebradas ou falhas de compilação.
 
-### 5.3. Idioma e Convenções
+### 5.3. Testes
+
+- **Toda rota precisa de um teste E2E:** cada página ou rota de API criada ou alterada deve ter um teste em `tests/integration/`, espelhando o caminho da rota (ex.: `app/api/v1/status/route.js` → `tests/integration/api/v1/status.test.js`).
+- **Servidor e banco de verdade, sem mocks:** o teste faz requisições HTTP reais ao servidor Next.js iniciado pelo `tests/global-setup.js` (use `inject("baseUrl")`) e o servidor usa o Postgres local de verdade. Não substitua o banco, o `fetch` ou módulos internos por mocks.
+
+### 5.4. Idioma e Convenções
 
 - **Interface com o Usuário:** Conteúdos e interface voltados para Português do Brasil (`pt-BR`).
 - **Código-fonte:** Nomes de variáveis, funções e componentes devem manter coerência com o padrão existente no projeto.
 - **Histórico do Git:** Mensagens de commit devem ser concisas e no imperativo (ou seguindo Conventional Commits), descrevendo com clareza o que foi alterado.
 
-### 5.4. Segurança
+### 5.5. Segurança
 
 - Nunca inclua no controle de versão credenciais, tokens, segredos ou arquivos de variáveis locais (`.env*.local`).
 - Garanta que artefatos de compilação e diretórios temporários ou de dependências permaneçam ignorados pelo Git.
