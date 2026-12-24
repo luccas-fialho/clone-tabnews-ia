@@ -72,7 +72,13 @@ Ao propor, implementar ou revisar código, todo agente deve seguir os princípio
 - **Código-fonte:** Nomes de variáveis, funções e componentes devem manter coerência com o padrão existente no projeto.
 - **Histórico do Git:** Mensagens de commit devem ser concisas e no imperativo (ou seguindo Conventional Commits), descrevendo com clareza o que foi alterado.
 
-### 5.5. Segurança
+### 5.5. Fluxo de Trabalho (GitHub Flow)
+
+- **Parta sempre da `main` atualizada:** antes de qualquer alteração, execute `git switch main && git pull --ff-only` e crie uma branch nova com nome descritivo (ex.: `git switch -c feat/nome-da-feature`). Nunca faça commit direto na `main`.
+- **Integre via Pull Request:** envie a branch para o remoto, abra um PR para a `main` e só faça o merge com as verificações do CI aprovadas.
+- **Apague a branch depois do merge:** confirme que o PR foi mergeado, volte para a `main`, atualize-a e remova a branch local (`git branch -d <branch>`) e a remota (`git push origin --delete <branch>`).
+
+### 5.6. Segurança
 
 - Nunca inclua no controle de versão credenciais, tokens, segredos ou arquivos de variáveis locais (`.env*.local`).
 - Garanta que artefatos de compilação e diretórios temporários ou de dependências permaneçam ignorados pelo Git.
